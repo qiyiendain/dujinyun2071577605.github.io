@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>武乡红色记忆数字名片</title>
+  <style>
+    :root {
+      --paper: #f7efe3;
+      --paper-2: #fffaf2;
+      --ink: #211914;
+      --muted: #776b5f;
+      --red: #8f241f;
+      --red-dark: #4a1715;
+      --gold: #c79a4b;
+      --blue: #28465a;
+      --line: rgba(96, 60, 36, 0.18);
+      --shadow: 0 18px 46px rgba(45, 30, 18, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+      line-height: 1.78;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(143, 36, 31, 0.13), transparent 28%),
+        radial-gradient(circle at 86% 20%, rgba(199, 154, 75, 0.18), transparent 24%),
+        linear-gradient(180deg, #efe0cc 0%, var(--paper) 36%, #f4eadb 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(90deg, rgba(70, 45, 24, 0.06) 1px, transparent 1px),
+        linear-gradient(rgba(70, 45, 24, 0.045) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mix-blend-mode: multiply;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 30px 18px 64px;
+      position: relative;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      padding: 38px 34px 34px;
+      color: #fff7eb;
+      background:
+        linear-gradient(135deg, rgba(75, 19, 17, 0.98), rgba(143, 36, 31, 0.94) 52%, rgba(32, 41, 49, 0.95)),
+        radial-gradient(circle at 74% 18%, rgba(255, 210, 132, 0.45), transparent 26%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "太行";
+      position: absolute;
+      right: -18px;
+      bottom: -62px;
+      font-size: 132px;
+      font-family: STKaiti, KaiTi, serif;
+      font-weight: 700;
+      letter-spacing: 10px;
+      color: rgba(255, 246, 220, 0.08);
+      transform: rotate(-6deg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 5px 12px;
+      border: 1px solid rgba(255, 229, 174, 0.48);
+      border-radius: 999px;
+      font-size: 13px;
+      color: #ffe7b8;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: 2px;
+      font-family: STKaiti, KaiTi, "Microsoft YaHei", serif;
+    }
+
+    .slogan {
+      max-width: 760px;
+      margin: 0;
+      font-size: 18px;
+      color: rgba(255, 249, 238, 0.9);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .metric {
+      min-height: 96px;
+      padding: 16px;
+      border: 1px solid rgba(255, 226, 170, 0.26);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(4px);
+    }
+
+    .metric b {
+      display: block;
+      margin-bottom: 4px;
+      color: #ffd98a;
+      font-size: 21px;
+      line-height: 1.25;
+    }
+
+    .metric span {
+      color: rgba(255, 251, 242, 0.86);
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 20px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 250, 242, 0.86);
+      box-shadow: 0 12px 30px rgba(55, 35, 21, 0.08);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--red);
+      font-size: 24px;
+      line-height: 1.25;
+      letter-spacing: 1px;
+      font-family: STKaiti, KaiTi, "Microsoft YaHei", serif;
+    }
+
+    .tag {
+      flex: none;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    p { margin: 0 0 12px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 18px;
+      min-height: 228px;
+      border: 1px solid rgba(97, 56, 33, 0.16);
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 247, 235, 0.94)),
+        radial-gradient(circle at 100% 0%, rgba(199, 154, 75, 0.2), transparent 26%);
+      box-shadow: 0 10px 24px rgba(67, 43, 26, 0.08);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(var(--red), var(--gold));
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--red-dark);
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .card .label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff7ec;
+      background: var(--red);
+      font-size: 12px;
+    }
+
+    .card p {
+      color: #40342b;
+      font-size: 14px;
+    }
+
+    .quote {
+      margin: 14px 0 0;
+      padding: 18px 20px;
+      border-left: 5px solid var(--gold);
+      border-radius: 16px;
+      color: #3c3028;
+      background: rgba(199, 154, 75, 0.12);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 94px 1fr;
+      gap: 16px;
+      align-items: stretch;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(97, 56, 33, 0.12);
+    }
+
+    .step b {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      border-radius: 14px;
+      color: #fff5e7;
+      background: linear-gradient(135deg, var(--red), var(--blue));
+      font-size: 16px;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .source-list a {
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(143, 36, 31, 0.22);
+    }
+
+    .script {
+      font-size: 16px;
+      color: #372c24;
+    }
+
+    .route {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .route span {
+      padding: 14px 12px;
+      border-radius: 16px;
+      color: #fff8eb;
+      text-align: center;
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      box-shadow: 0 10px 22px rgba(70, 23, 18, 0.16);
+    }
+
+    .placeholder {
+      display: grid;
+      place-items: center;
+      min-height: 260px;
+      border-radius: 22px;
+      color: rgba(255, 248, 232, 0.92);
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(26, 31, 36, 0.95), rgba(111, 31, 27, 0.88)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 2px, transparent 2px 10px);
+    }
+
+    .placeholder strong {
+      display: block;
+      font-size: 30px;
+      font-family: STKaiti, KaiTi, serif;
+      letter-spacing: 2px;
+      color: #ffd98a;
+    }
+
+    .photo-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .photo-hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 260px;
+      border-radius: 22px;
+      box-shadow: 0 14px 30px rgba(45, 30, 18, 0.18);
+      background: #2a211d;
+    }
+
+    .photo-hero img,
+    .photo-tile img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 14px;
+      color: #fff6e7;
+      font-size: 13px;
+      background: linear-gradient(180deg, transparent, rgba(27, 18, 14, 0.82));
+    }
+
+    .photo-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .photo-tile {
+      position: relative;
+      overflow: hidden;
+      min-height: 148px;
+      border-radius: 18px;
+      background: #2a211d;
+      box-shadow: 0 10px 22px rgba(45, 30, 18, 0.12);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(97, 56, 33, 0.14);
+      background: rgba(255, 255, 255, 0.6);
+      box-shadow: 0 10px 24px rgba(67, 43, 26, 0.08);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .gallery figcaption {
+      padding: 10px 12px;
+      color: #5a4a3f;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 840px) {
+      .hero-meta,
+      .cards,
+      .route,
+      .grid,
+      .gallery,
+      .photo-row {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .tag {
+        display: block;
+        margin-top: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">武乡红色记忆 · 太行精神</span>
+      <h1>武乡红色记忆</h1>
+      <p class="slogan">八路军太行纪念馆、王家峪总部旧址、砖壁总部旧址，共同构成武乡最具辨识度的红色记忆。</p>
+
+      <div class="hero-meta">
+        <div class="metric"><b>山西武乡</b><span>太行革命根据地重要空间</span></div>
+        <div class="metric"><b>八路军总部</b><span>抗战时期多次进驻武乡</span></div>
+        <div class="metric"><b>950处</b><span>公开报道中的红色革命纪念地数量</span></div>
+        <div class="metric"><b>一线三区</b><span>红色旅游线、王家峪核心区、砖壁密集区、纪念馆教育区</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>武乡红色底色</h2>
+        <span class="tag">八路军故乡 · 子弟兵摇篮 · 太行精神重要承载地</span>
+      </div>
+      <div class="grid">
+        <div>
+          <p>武乡是太行革命根据地中辨识度极高的红色县域，常被称为“八路军的故乡，子弟兵的摇篮”“抗日模范县”。抗战时期，八路军总部曾多次进驻武乡，一批老一辈革命家和大量八路军将士在这里战斗、生活、指挥作战，留下了纪念馆、总部旧址、战役指挥记忆和红色旅游线路等丰富资源。</p>
+          <p>这座县城的红色记忆并不是单一景点，而是由纪念馆、旧址群、村落空间和历史叙事共同构成的立体网络。八路军太行纪念馆提供系统展陈，王家峪旧址保存总部机关记忆，砖壁旧址连接百团大战等重要抗战历史，红色旅游线路则把分散点位重新组织起来。</p>
+          <div class="quote">走进武乡，就是走进一段由纪念馆、旧址群、村落空间和太行精神共同构成的红色历史。</div>
+        </div>
+        <div class="photo-stack">
+          <div class="photo-hero">
+            <img src="images/taihang-1.jpg" alt="八路军太行纪念馆外观">
+            <div class="photo-caption">八路军太行纪念馆外观</div>
+          </div>
+          <div class="photo-row">
+            <div class="photo-tile">
+              <img src="images/taihang-2.jpg" alt="八路军太行纪念馆展厅">
+              <div class="photo-caption">八路军太行纪念馆展厅</div>
+            </div>
+            <div class="photo-tile">
+              <img src="images/zhuanbi-1.png" alt="砖壁八路军总部旧址纪念馆">
+              <div class="photo-caption">砖壁八路军总部旧址</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>图像档案</h2>
+        <span class="tag">纪念馆、旧址、院落与太行山水</span>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="images/taihang-3.jpg" alt="八路军太行纪念馆陈列图">
+          <figcaption>八路军太行纪念馆馆内陈列</figcaption>
+        </figure>
+        <figure>
+          <img src="images/zhuanbi-2.jpg" alt="砖壁八路军总部旧址航拍">
+          <figcaption>砖壁八路军总部旧址院落</figcaption>
+        </figure>
+        <figure>
+          <img src="images/zhuanbi-3.png" alt="砖壁八路军总部旧址现场">
+          <figcaption>砖壁旧址相关画面</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>核心红色点位</h2>
+        <span class="tag">先做三处“数字名片”，再扩展为县域红色地图</span>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="label">纪念馆</span>
+          <h3>八路军太行纪念馆</h3>
+          <p>位于武乡县太行街363号，是系统展示八路军在太行山区创建革命根据地、坚持敌后抗战的重要纪念馆。公开馆情资料显示，纪念馆建成开放于1988年，由邓小平题写馆名，主体展馆包括序厅、多个展厅、题词厅、电影厅等展示空间。</p>
+        </article>
+        <article class="card">
+          <span class="label">总部旧址</span>
+          <h3>王家峪八路军总部旧址</h3>
+          <p>王家峪村位于武乡县东部丘陵山区，抗日战争时期曾是八路军总司令部和中共中央北方局所在地。旧址由多个院落构成，1961年被国务院公布为第一批全国重点文物保护单位，1964年正式对外开放。</p>
+        </article>
+        <article class="card">
+          <span class="label">百团大战</span>
+          <h3>砖壁八路军总部旧址</h3>
+          <p>砖壁旧址位于武乡县。新华社、央视网报道提到，1939年至1942年间，八路军总部机关曾先后四次进驻砖壁村，并在这里部署和指挥了震惊中外的百团大战。1961年，该旧址被公布为第一批全国重点文物保护单位。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>县域资源结构</h2>
+        <span class="tag">武乡可以做成“红色资源地图”而不是单页介绍</span>
+      </div>
+      <p>长治市政府公开报道中提到，武乡县围绕革命文物保护利用形成“一线三区”架构：纵贯武乡东部的红色旅游线，以王家峪旧址为中心的革命文物保护利用核心区，以砖壁旧址为中心的革命文物密集区，以及以八路军太行纪念馆为中心的教育功能区。这一结构非常适合转化为数字地图。</p>
+      <div class="route">
+        <span>八路军太行纪念馆</span>
+        <span>王家峪总部旧址</span>
+        <span>砖壁总部旧址</span>
+        <span>县域红色地图</span>
+      </div>
+      <div class="timeline">
+        <div class="step">
+          <b>第一步</b>
+          <p>三处核心点位互相连接：纪念馆呈现整体历史，王家峪保存总部机关记忆，砖壁连接百团大战指挥记忆。</p>
+        </div>
+        <div class="step">
+          <b>第二步</b>
+          <p>沿着纪念馆、王家峪、砖壁的顺序阅读，可以把武乡红色资源从单个景点看成一条完整的历史线路。</p>
+        </div>
+        <div class="step">
+          <b>第三步</b>
+          <p>将多个点位接入地图，形成“纪念馆—旧址—战役指挥记忆—研学路线”的县域展示逻辑。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>青年释读</h2>
+        <span class="tag">面向中学生、游客和社会实践团队的白话说明</span>
+      </div>
+      <p>武乡的红色价值，不只在于这里有著名纪念馆和旧址，更在于它把“总部指挥、根据地建设、军民同心、战役记忆、革命文物保护利用”集中在一个县域空间中。对于青年读者来说，武乡可以被理解为一座没有围墙的红色课堂：纪念馆负责系统叙事，王家峪旧址呈现总部机关和群众基础，砖壁旧址连接百团大战等重要抗战记忆，县域红色线路则把分散点位重新组织起来。</p>
+      <p>在武乡，红色资源不是孤立存在的。纪念馆、旧址、村落、展陈和路线共同组成一座开放的红色课堂：从展厅走向旧址，从旧址走向村庄，再从村庄回到太行山水，历史由此变得具体而可感。</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>60秒讲解稿</h2>
+        <span class="tag">可用于PPT路演或短视频开头</span>
+      </div>
+      <p class="script">武乡被称为八路军的故乡、子弟兵的摇篮。这里有系统展示八路军抗战历史的太行纪念馆，有曾经作为八路军总司令部所在地的王家峪旧址，也有与百团大战指挥记忆紧密相关的砖壁旧址。走进武乡，看到的不只是一处处景点，而是一条从纪念馆到旧址、从总部机关到群众基础、从太行精神到青年学习的红色线路。把这些内容整理成数字页面，是为了让更多人通过手机先读懂武乡，再走进武乡。</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>延伸阅读</h2>
+        <span class="tag">武乡红色资源相关资料</span>
+      </div>
+      <ul class="source-list">
+        <li>长治市人民政府：《<a href="https://www.changzhi.gov.cn/zjzz/rwzz/jngd/201704/t20170427_353021.shtml" target="_blank" rel="noopener">八路军太行纪念馆</a>》</li>
+        <li>博物中国：《<a href="https://www.museumschina.cn/museums/details?id=202208231655169899" target="_blank" rel="noopener">八路军太行纪念馆博物馆详情</a>》</li>
+        <li>央视网/新华网：《<a href="https://news.cctv.cn/2025/04/18/ARTI5igTpX5nUibwCAp4LkdQ250418.shtml" target="_blank" rel="noopener">探访八路军总部旧址 追寻红色记忆</a>》</li>
+        <li>长治市人民政府：《<a href="https://www.changzhi.gov.cn/ztzl/cjwmwz/wmdt/202112/t20211213_2430474.shtml" target="_blank" rel="noopener">武乡县全力推动革命文物保护利用</a>》</li>
+        <li>长治市人民政府：《<a href="https://www.changzhi.gov.cn/ztzl/cjwmwz/wmdt/202211/t20221121_2674757.shtml" target="_blank" rel="noopener">王家峪村旧址入选全国革命文物保护利用案例集</a>》</li>
+        <li>中国青年网/中国新闻网：《<a href="https://news.cyol.com/gb/articles/2021-06/01/content_Xbw0QFp2z.html" target="_blank" rel="noopener">“八路军故乡”山西武乡：红色旅游助力乡村振兴</a>》</li>
+      </ul>
+    </section>
+
+    <div class="footer">碑志赓续 · 武乡红色记忆</div>
+  </main>
+</body>
+</html>

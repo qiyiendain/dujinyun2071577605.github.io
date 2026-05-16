@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中共寿阳支部创立纪念碑数字名片</title>
+  <style>
+    :root {
+      --bg: #f4eadb;
+      --paper: #fffaf1;
+      --ink: #261c16;
+      --muted: #73685d;
+      --red: #8d251f;
+      --red-dark: #471614;
+      --gold: #c8973f;
+      --line: rgba(101, 66, 42, 0.18);
+      --shadow: 0 18px 44px rgba(56, 35, 22, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Microsoft YaHei", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+      line-height: 1.75;
+      background:
+        radial-gradient(circle at 16% 8%, rgba(141, 37, 31, 0.13), transparent 26%),
+        radial-gradient(circle at 88% 20%, rgba(200, 151, 63, 0.18), transparent 24%),
+        linear-gradient(180deg, #ead9c3 0%, var(--bg) 48%, #f7efe4 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(90deg, rgba(75, 48, 28, 0.055) 1px, transparent 1px),
+        linear-gradient(rgba(75, 48, 28, 0.04) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .wrap {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 30px 18px 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 40px 34px 34px;
+      border-radius: 30px;
+      color: #fff7ec;
+      background:
+        linear-gradient(135deg, rgba(66, 18, 16, 0.98), rgba(141, 37, 31, 0.95) 58%, rgba(37, 31, 27, 0.96)),
+        radial-gradient(circle at 76% 18%, rgba(255, 217, 138, 0.38), transparent 25%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "支部";
+      position: absolute;
+      right: -14px;
+      bottom: -58px;
+      font: 700 132px/1 STKaiti, KaiTi, serif;
+      letter-spacing: 12px;
+      color: rgba(255, 244, 216, 0.08);
+      transform: rotate(-8deg);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 228, 173, 0.46);
+      color: #ffe2aa;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 12px;
+      font: 700 clamp(30px, 5vw, 52px)/1.1 STKaiti, KaiTi, "Microsoft YaHei", serif;
+      letter-spacing: 2px;
+    }
+
+    .slogan {
+      position: relative;
+      z-index: 1;
+      max-width: 790px;
+      margin: 0;
+      color: rgba(255, 250, 240, 0.9);
+      font-size: 18px;
+    }
+
+    .metrics {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .metric {
+      min-height: 98px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 226, 170, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .metric b {
+      display: block;
+      margin-bottom: 5px;
+      color: #ffd98a;
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    .metric span {
+      color: rgba(255, 250, 240, 0.86);
+      font-size: 13px;
+    }
+
+    .section {
+      margin-top: 20px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 250, 241, 0.88);
+      box-shadow: 0 12px 30px rgba(57, 38, 24, 0.08);
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: flex-end;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0;
+      color: var(--red);
+      font: 700 24px/1.25 STKaiti, KaiTi, "Microsoft YaHei", serif;
+      letter-spacing: 1px;
+    }
+
+    .tag {
+      flex: none;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .image-card {
+      overflow: hidden;
+      padding: 12px;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .image-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .gallery figure {
+      margin: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(98, 63, 39, 0.16);
+      background: rgba(255, 255, 255, 0.62);
+      box-shadow: 0 10px 24px rgba(67, 43, 26, 0.08);
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .gallery figcaption {
+      padding: 10px 12px;
+      color: #5a4a3f;
+      font-size: 13px;
+    }
+
+    .note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    p { margin: 0 0 12px; }
+
+    .kv {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 8px 12px;
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(141, 37, 31, 0.06);
+    }
+
+    .kv b { color: var(--red-dark); }
+
+    .quote {
+      margin-top: 14px;
+      padding: 18px 20px;
+      border-left: 5px solid var(--gold);
+      border-radius: 16px;
+      color: #3b3028;
+      background: rgba(200, 151, 63, 0.13);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      min-height: 244px;
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid rgba(98, 63, 39, 0.16);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.64), rgba(255, 247, 235, 0.96)),
+        radial-gradient(circle at 100% 0%, rgba(200, 151, 63, 0.18), transparent 28%);
+      box-shadow: 0 10px 24px rgba(67, 43, 26, 0.08);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(var(--red), var(--gold));
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #fff7ec;
+      background: var(--red);
+      font-size: 12px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--red-dark);
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .card p {
+      color: #40342b;
+      font-size: 14px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 104px 1fr;
+      gap: 16px;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(98, 63, 39, 0.14);
+      background: rgba(255, 255, 255, 0.56);
+    }
+
+    .step b {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 64px;
+      border-radius: 14px;
+      color: #fff7eb;
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+    }
+
+    .script {
+      font-size: 16px;
+      color: #382d25;
+    }
+
+    .source-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .source-list a {
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(141, 37, 31, 0.25);
+    }
+
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .metrics,
+      .cards,
+      .grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title { display: block; }
+      .tag { display: block; margin-top: 6px; }
+      .step { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">寿阳红色记忆 · 基层党组织</span>
+      <h1>中共寿阳支部创立纪念碑</h1>
+      <p class="slogan">一块纪念碑，记录寿阳地方党组织从秘密创建到投身抗日救亡的历史起点；一段碑文，连接学校、青年、支部和太行革命岁月。</p>
+      <div class="metrics">
+        <div class="metric"><b>1936年</b><span>中共寿阳支部秘密创建</span></div>
+        <div class="metric"><b>1991</b><span>碑文落款时间为1991年10月1日</span></div>
+        <div class="metric"><b>肥村学校</b><span>早期组织活动的重要空间</span></div>
+        <div class="metric"><b>抗日救亡</b><span>支部成立后的重要活动线索</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>原碑与基本信息</h2>
+        <span class="tag">《寿阳碑碣》书页图像</span>
+      </div>
+      <div class="grid">
+        <div class="image-card">
+          <img src="shouyang-party-branch.jpg" alt="中共寿阳支部创立纪念碑书页照片">
+          <div class="note">《寿阳碑碣》所收“中共寿阳支部创立纪念碑”书页图像</div>
+        </div>
+        <div>
+          <p>中共寿阳支部创立纪念碑位于书页所载“朝阳阁南侧”。碑文以简洁文字记述寿阳地方党组织的早期创建过程，立碑单位为中共寿阳县委、寿阳县人民政府，落款时间为一九九一年十月一日。</p>
+          <p>这块碑的价值在于，它把寿阳的红色记忆从人物纪念延伸到组织记忆：学校教师、秘密建党、红军东征、抗日救亡等关键词共同构成了寿阳地方党史的重要开端。</p>
+          <div class="kv">
+            <b>碑名</b><span>中共寿阳支部创立纪念碑</span>
+            <b>立碑单位</b><span>中共寿阳县委、寿阳县人民政府</span>
+            <b>落款时间</b><span>一九九一年十月一日</span>
+            <b>位置线索</b><span>书页说明为“位于朝阳阁南侧”</span>
+            <b>内容主题</b><span>纪念1936年中共寿阳支部的秘密创建与革命活动</span>
+          </div>
+          <div class="quote">肥村学校、侯永瑛、王文达、山西工委、红军东征、抗日救亡，是读懂这块碑的几个关键词。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>碑文信息整理</h2>
+        <span class="tag">1936年，肥村学校，秘密建党</span>
+      </div>
+      <p>据书页可辨文字，1936年2月，寿阳县肥村学校教师侯永瑛由主持中共山西工委工作的北方局特派员王文达介绍加入中国共产党。同年3月，侯永瑛在肥村学校秘密创建了中国共产党在寿阳的早期组织——中共寿阳支部。</p>
+      <p>碑文还记述，中共寿阳支部成立后，按照中共山西工委指示，秘密组织迎接红军东征和开展抗日救亡等活动。1937年4月，支部主要成员根据党的决定参加国民兵军官教导十团，支部活动停止。由此可见，这块碑记录的不只是一个组织名称，而是寿阳地方党组织与红军东征、抗日救亡等时代背景之间的联系。</p>
+      <div class="timeline">
+        <div class="step">
+          <b>学校</b>
+          <p>学校空间：碑文将支部创建地点指向肥村学校，说明学校空间是地方革命思想传播和基层组织孕育的重要场所。</p>
+        </div>
+        <div class="step">
+          <b>支部</b>
+          <p>组织创建：1936年3月，侯永瑛在肥村学校秘密创建中共寿阳支部，寿阳地方党组织由此留下清晰历史坐标。</p>
+        </div>
+        <div class="step">
+          <b>救亡</b>
+          <p>地方活动：支部成立后，围绕迎接红军东征和抗日救亡开展活动，体现了地方党组织与民族救亡运动的联系。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>早期党组织线索</h2>
+        <span class="tag">山西及相关基层党组织历史片段</span>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="label">山西太原</span>
+          <h3>中共太原支部</h3>
+          <p>共产党员网资料显示，1924年5月，李大钊派高君宇赴晋建党，在太原省立一中组建中共太原支部，李毓棠、张叔平、傅懋恭（彭真）先后任书记。这是理解山西早期党组织发展的关键节点。</p>
+        </article>
+        <article class="card">
+          <span class="label">山西运城</span>
+          <h3>中共运城支部</h3>
+          <p>中国共产党新闻网资料显示，1926年春，崔锄人、王鸿钧在驻运城的山西省立二中建立运城党的历史上第一个支部——中共运城支部，书记为祁金兰，党员4人。</p>
+        </article>
+        <article class="card">
+          <span class="label">山西交城</span>
+          <h3>中共交城支部</h3>
+          <p>吕梁日报报道，中共交城支部成立地旧址位于交城县城内完全小学原交城文庙外院。2021年7月1日，中共交城支部成立地旧址纪念碑落成，成为当地传承红色基因的重要载体。</p>
+        </article>
+        <article class="card">
+          <span class="label">河北安平</span>
+          <h3>中共台城特别支部</h3>
+          <p>人民网党建频道资料显示，1923年，弓仲韬在安平县台城村发展农村党组织，建立全国第一个农村党支部——中共台城特别支部。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>相关图像</h2>
+        <span class="tag">从寿阳支部进入山西早期党组织记忆</span>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="images/taiyuan-branch-2.jpg" alt="太原党组织相关旧址图像">
+          <figcaption>太原早期党组织相关旧址图像</figcaption>
+        </figure>
+        <figure>
+          <img src="images/jiaocheng-branch-2.jpg" alt="中共交城支部成立地旧址">
+          <figcaption>中共交城支部成立地旧址</figcaption>
+        </figure>
+        <figure>
+          <img src="images/taiyuan-branch-1.jpg" alt="党史专题宣传图">
+          <figcaption>党史专题图像</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>讲解词</h2>
+        <span class="tag">扫码后可直接阅读的白话说明</span>
+      </div>
+      <p class="script">这块碑叫“中共寿阳支部创立纪念碑”。1936年2月，寿阳县肥村学校教师侯永瑛由北方局特派员王文达介绍加入中国共产党；同年3月，侯永瑛在肥村学校秘密创建中共寿阳支部。支部成立后，按照中共山西工委指示，秘密组织迎接红军东征，并开展抗日救亡活动。1937年4月，支部主要成员根据党的决定参加国民兵军官教导十团，支部活动停止。今天再看这块碑，它记录的不只是一个组织名称，而是一段革命火种在县域空间中生根、传播、奔赴民族救亡的历史。</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>延伸阅读</h2>
+        <span class="tag">相关党史材料</span>
+      </div>
+      <ul class="source-list">
+        <li>用户提供：《寿阳碑碣》书页照片，“中共寿阳支部创立纪念碑”。</li>
+        <li>共产党员网：《<a href="https://news.12371.cn/2015/07/14/ARTI1436864525355307.shtml" target="_blank" rel="noopener">光辉的历程 奋斗的足迹</a>》。</li>
+        <li>人民网党史频道：《<a href="https://dangshi.people.com.cn/n/2014/0910/c85037-25633580.html" target="_blank" rel="noopener">太原党组织的诞生</a>》。</li>
+        <li>中国共产党新闻网：《<a href="https://cpc.people.com.cn/n1/2023/0627/c443712-40021893.html" target="_blank" rel="noopener">新民主主义革命时期的运城党组织</a>》。</li>
+        <li>吕梁日报：《<a href="https://www.sxllnews.cn/xyllrb/pc/con/202107/02/c91571.html" target="_blank" rel="noopener">交城文庙：中共交城支部成立地旧址</a>》。</li>
+        <li>人民网党建频道：《<a href="https://dangjian.people.com.cn/n1/2019/0627/c117092-31198862.html" target="_blank" rel="noopener">星火燎原 照亮前路——在全国第一个农村党支部诞生地安平县台城村</a>》。</li>
+      </ul>
+    </section>
+
+    <div class="footer">碑志赓续 · 中共寿阳支部创立纪念碑</div>
+  </main>
+</body>
+</html>
